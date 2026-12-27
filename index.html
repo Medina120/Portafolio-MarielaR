@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mariela Rodrigo | Enfermera • Capitana PNP</title>
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* Fondo blanco limpio con destellos radiales muy sutiles en celeste y morado suave */
+      background-image:
+        radial-gradient(circle at 86% 12%, rgba(168, 85, 247, 0.08) 0%, rgba(56, 189, 248, 0.06) 28%, transparent 55%),
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 14% 88%, rgba(14, 165, 233, 0.09) 0%, rgba(59, 130, 246, 0.04) 32%, transparent 55%),
+        radial-gradient(circle at 88% 84%, rgba(129, 140, 248, 0.07) 0%, transparent 50%),
+        linear-gradient(180deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
+      background-attachment: fixed;
+    }
+
+    /* Título con degradado azul a celeste */
+    .hero-gradient-text {
+      background: linear-gradient(100deg, #1d4ed8 0%, #0ea5e9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Marco cuadrado con borde degradado luminoso en tonos azul y cian */
+    .glow-frame-wrapper {
+      position: relative;
+      padding: 4px;
+      border-radius: 1.25rem;
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 45%, #1d4ed8 80%, #38bdf8 100%);
+      box-shadow:
+        0 18px 40px -15px rgba(37, 99, 235, 0.35),
+        0 0 28px rgba(56, 189, 248, 0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glow-frame-wrapper:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow:
+        0 24px 48px -15px rgba(37, 99, 235, 0.45),
+        0 0 36px rgba(56, 189, 248, 0.38);
+    }
+
+    .glow-frame-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: calc(1.25rem - 4px);
+      overflow: hidden;
+      background: linear-gradient(145deg, #e0f2fe 0%, #eff6ff 50%, #f1f5f9 100%);
+    }
+
+    /* Tarjetas con fondo blanco puro, borde azul luminoso y sombra suave */
+    .light-glow-card {
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(96, 165, 250, 0.6);
+      box-shadow:
+        0 10px 28px -12px rgba(30, 58, 138, 0.14),
+        0 0 18px -6px rgba(59, 130, 246, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .light-glow-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(37, 99, 235, 0.9);
+      box-shadow:
+        0 16px 36px -12px rgba(30, 58, 138, 0.22),
+        0 0 24px -4px rgba(56, 189, 248, 0.32);
+    }
+
+    /* Animación suave de entrada */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.08s; opacity: 0; }
+    .delay-2 { animation-delay: 0.16s; opacity: 0; }
+    .delay-3 { animation-delay: 0.24s; opacity: 0; }
+
+    /* Toast flotante de confirmación */
+    #toast {
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Contenedor principal -->
+  <main class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-20 sm:space-y-24">
+
+    <!-- 1. SECCIÓN HERO -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-center">
+      <!-- Columna izquierda: Presentación -->
+      <div class="md:col-span-7 space-y-6 text-center md:text-left animate-fade-up">
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.1] tracking-tight">
+          <span class="block text-[#1e3a8a]">Hola, soy</span>
+          <span class="block hero-gradient-text">Mariela Rodrigo</span>
+        </h1>
+
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto md:mx-0">
+          Actual enfermera y capitana de la Policía Nacional del Perú.
+        </p>
+
+        <div class="pt-1 flex justify-center md:justify-start">
+          <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-blue-900 bg-blue-50 border border-blue-200 shadow-sm">
+            Enfermera &bull; Capitana PNP
+          </span>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Foto en marco degradado azul/cian -->
+      <div class="md:col-span-5 flex justify-center md:justify-end animate-fade-up delay-1">
+        <div class="glow-frame-wrapper w-full max-w-[340px] sm:max-w-[380px]">
+          <div class="glow-frame-inner flex items-center justify-center">
+            <img
+              id="heroPhoto"
+              src="https://i.postimg.cc/KYYct4rv/mama.jpg"
+              alt="Mariela Rodrigo"
+              class="relative z-10 w-full h-full object-cover object-top block"
+              onerror="this.src='https://placehold.co/600x600/e0f2fe/1e3a8a?text=Mariela+Rodrigo';"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECCIÓN "FORTALEZAS:" -->
+    <section class="space-y-10 animate-fade-up delay-2">
+      <div class="text-center">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-[0.14em] uppercase text-blue-950">
+          FORTALEZAS:
+        </h2>
+      </div>
+
+      <!-- Disposición 3 arriba y 2 abajo centradas en escritorio -->
+      <div class="space-y-5">
+        <!-- Fila superior: 3 tarjetas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Tarjeta 1: Liderazgo -->
+          <article class="light-glow-card rounded-2xl p-6 flex flex-col justify-between min-h-[156px]">
+            <div class="space-y-3">
+              <div class="inline-flex p-2.5 rounded-xl bg-blue-50 text-blue-600">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2 15.09 8.26 22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z" />
+                </svg>
+              </div>
+              <h3 class="text-slate-900 font-bold text-lg">Liderazgo</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Dirección con firmeza, responsabilidad y ejemplo al equipo.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Trabajo en Equipo -->
+          <article class="light-glow-card rounded-2xl p-6 flex flex-col justify-between min-h-[156px]">
+            <div class="space-y-3">
+              <div class="inline-flex p-2.5 rounded-xl bg-blue-50 text-blue-600">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3 class="text-slate-900 font-bold text-lg">Trabajo en Equipo</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Coordinación eficaz y compromiso en cada labor conjunta.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Buena Atención -->
+          <article class="light-glow-card rounded-2xl p-6 flex flex-col justify-between min-h-[156px] sm:col-span-2 lg:col-span-1">
+            <div class="space-y-3">
+              <div class="inline-flex p-2.5 rounded-xl bg-blue-50 text-blue-600">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h3 class="text-slate-900 font-bold text-lg">Buena Atención</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Servicio oportuno, respetuoso y de alta calidad.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Fila inferior: 2 tarjetas centradas en escritorio -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:max-w-[66.666%] lg:mx-auto">
+          <!-- Tarjeta 4: Atención Cercana -->
+          <article class="light-glow-card rounded-2xl p-6 flex flex-col justify-between min-h-[156px]">
+            <div class="space-y-3">
+              <div class="inline-flex p-2.5 rounded-xl bg-blue-50 text-blue-600">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </div>
+              <h3 class="text-slate-900 font-bold text-lg">Atención Cercana</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Trato agradable, cordial con cada paciente en consulta o espera.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tarjeta 5: Resolver Dudas -->
+          <article class="light-glow-card rounded-2xl p-6 flex flex-col justify-between min-h-[156px]">
+            <div class="space-y-3">
+              <div class="inline-flex p-2.5 rounded-xl bg-blue-50 text-blue-600">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <path d="M12 17h.01" />
+                </svg>
+              </div>
+              <h3 class="text-slate-900 font-bold text-lg">Resolver Dudas</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Orientación clara y soluciones rápidas ante cualquier consulta.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN "CONTÁCTAME" -->
+    <section class="space-y-8 pb-6 animate-fade-up delay-3">
+      <div class="text-center space-y-2">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-[0.14em] uppercase text-blue-950">
+          CONTÁCTAME
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Escríbeme o llámame directamente por WhatsApp
+        </p>
+      </div>
+
+      <!-- Tarjeta principal de WhatsApp centrada -->
+      <div class="max-w-md mx-auto">
+        <div class="light-glow-card rounded-2xl p-8 flex flex-col items-center text-center space-y-5">
+          <!-- Logo oficial de WhatsApp en SVG -->
+          <div class="p-3.5 rounded-2xl bg-emerald-50 text-[#25D366] shadow-sm">
+            <svg class="w-12 h-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+            </svg>
+          </div>
+
+          <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              WHATSAPP
+            </p>
+            <p class="text-slate-900 font-bold text-2xl tracking-wide">
+              +51 920 152 721
+            </p>
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="w-full flex flex-col sm:flex-row gap-3 pt-1">
+            <button
+              id="copyPhoneBtn"
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-blue-900 bg-blue-50 border border-blue-200 hover:bg-blue-100 hover:border-blue-300 active:scale-[0.98] transition-all cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              Copiar Número
+            </button>
+
+            <button
+              id="sendWhatsappBtn"
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 shadow-md shadow-emerald-500/25 active:scale-[0.98] transition-all cursor-pointer"
+            >
+              Enviar Mensaje
+            </button>
+          </div>
+
+          <a
+            href="tel:+51920152721"
+            class="text-xs font-medium text-slate-500 hover:text-blue-700 transition-colors underline underline-offset-4"
+          >
+            O llamar directamente
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast flotante de confirmación -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl border border-blue-400/50 whitespace-nowrap"
+  >
+    <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    <span id="toastMessage">Número copiado: +51 920 152 721</span>
+  </div>
+
+  <script>
+    // =========================================================
+    // COPIA DE NÚMERO AL PORTAPAPELES + TOAST DE CONFIRMACIÓN
+    // =========================================================
+    const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+    const sendWhatsappBtn = document.getElementById('sendWhatsappBtn');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    function copyToClipboard(text, message) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(message))
+          .catch(() => fallbackCopy(text, message));
+      } else {
+        fallbackCopy(text, message);
+      }
+    }
+
+    function fallbackCopy(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    copyPhoneBtn.addEventListener('click', () => {
+      copyToClipboard('+51 920 152 721', 'Número copiado: +51 920 152 721');
+    });
+
+    sendWhatsappBtn.addEventListener('click', () => {
+      window.open('https://wa.me/51920152721', '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
